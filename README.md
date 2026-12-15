@@ -10,7 +10,7 @@ VaxiCare connects **parents, hospitals and administrators** around one job: gett
 
 ![VaxiCare home](screenshots/01-home.png)
 
-🎬 **Demo video (85 seconds, slow feature-by-feature walkthrough of the running app):** [vaxicare-demo-v2.mp4](vaxicare-demo-v2.mp4)
+🎬 **Demo video (85 seconds, slow feature-by-feature walkthrough of the running app):** [vaxicare-demo-2x.mp4](vaxicare-demo-2x.mp4)
 
 ## What it does
 
