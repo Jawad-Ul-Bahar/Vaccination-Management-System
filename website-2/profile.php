@@ -1,160 +1,64 @@
 <?php
-
-include("header.php");
-if (!isset($_SESSION['role']) || $_SESSION['role'] !== "parent") {
-    echo ("<script> location.assign('login.php')</script>");
-    exit;
-}
+include __DIR__ . '/header.php';
+if (empty($_SESSION['parent_id']) || ($_SESSION['role'] ?? '') !== 'parent') { header('Location: login.php'); exit; }
+$parentId = (int) $_SESSION['parent_id'];
+$stmt = $conn->prepare('SELECT id, name, email, phone_no, address FROM parents WHERE id = ?');
+$stmt->bind_param('i', $parentId); $stmt->execute();
+$parent = $stmt->get_result()->fetch_assoc(); $stmt->close();
+$stmt = $conn->prepare('SELECT id, first_name, last_name, dob, gender, blood_group, medical_conditions FROM children WHERE parent_id = ? ORDER BY first_name');
+$stmt->bind_param('i', $parentId); $stmt->execute();
+$children = $stmt->get_result()->fetch_all(MYSQLI_ASSOC); $stmt->close();
+$stmt = $conn->prepare("SELECT COUNT(*) AS total, SUM(status='pending') AS pending, SUM(status='approved') AS approved, SUM(status='completed') AS completed FROM appointments WHERE parent_id = ?");
+$stmt->bind_param('i', $parentId); $stmt->execute();
+$counts = $stmt->get_result()->fetch_assoc(); $stmt->close();
 ?>
-<style>
-    .profile-picture {
-        width: 150px;
-        height: 150px;
-        margin-bottom: 20px;
-
-    }
-
-    .profile-picture img {
-        width: 100%;
-        height: auto;
-        border-radius: 50%;
-    }
-
-    /* header {
-        background-color: #007bff;
-        color: white;
-        padding: 10px 0;
-    } */
-
-    /* header .logo {
-        font-size: 24px;
-        font-weight: bold;
-        margin-left: 20px;
-    } */
-</style>
-<div class="container mt-4">
-    <div class="row">
-        <div class="col-md-4 text-center">
-            <div class="d-flex justify-content-center align-items-center mb-3">
-                <div class="profile-picture rounded-circle overflow-hidden"
-                    style="width: 150px; height: 150px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
-                    <img src="img/8121295.png" alt="User Profile Picture" style="width: 100%; height: 100%; object-fit: cover;">
-                </div>
-            </div>
-            <h2 class="mb-3"><?php
-                                $id = $_SESSION['parent_id'];
-                                $q = mysqli_query($conn, "SELECT * FROM `parents` WHERE `id` = $id ");
-                                $udet = mysqli_fetch_array($q)
-                                ?>
-                <p value="<?php echo $udet[0] ?>"><?php echo $udet[1] ?></p>
-            </h2>
-            <p><strong>Email:</strong> <?php echo $udet[2] ?></p>
-            <p><strong>Phone Number:</strong> <?php echo $udet[4] ?></p>
-            <p><strong>Address:</strong> <?php echo $udet[6] ?></p>
-            <a href="updateprofile.php?id=<?php echo $udet[0] ?>"
-                class="btn btn-primary rounded-pill py-2 px-4">Update</a>
-
+<div class="container py-5">
+  <span class="vax-eyebrow">Parent Profile</span>
+  <div class="row g-4">
+    <div class="col-lg-4">
+      <div class="vax-panel text-center">
+        <img src="img/8121295.png" alt="Parent profile" class="rounded-circle mb-3" style="width:130px;height:130px;object-fit:cover">
+        <h1 class="h3 mb-2"><?= htmlspecialchars($parent['name'] ?? '') ?></h1>
+        <p class="mb-1"><strong>Email:</strong> <?= htmlspecialchars($parent['email'] ?? '') ?></p>
+        <p class="mb-1"><strong>Phone:</strong> <?= htmlspecialchars($parent['phone_no'] ?? '') ?></p>
+        <p class="text-muted"><?= htmlspecialchars($parent['address'] ?? '') ?></p>
+        <a href="updateprofile.php" class="btn btn-primary px-4">Update Profile</a>
+      </div>
+      <div class="vax-panel mt-4">
+        <h2 class="h5 mb-3">Appointment summary</h2>
+        <div class="row text-center">
+          <div class="col-3"><strong class="d-block fs-4"><?= (int)($counts['total'] ?? 0) ?></strong><small class="text-muted">Total</small></div>
+          <div class="col-3"><strong class="d-block fs-4"><?= (int)($counts['pending'] ?? 0) ?></strong><small class="text-muted">Pending</small></div>
+          <div class="col-3"><strong class="d-block fs-4"><?= (int)($counts['approved'] ?? 0) ?></strong><small class="text-muted">Approved</small></div>
+          <div class="col-3"><strong class="d-block fs-4"><?= (int)($counts['completed'] ?? 0) ?></strong><small class="text-muted">Done</small></div>
         </div>
-
-        <div class="col-md-8">
-
-            <h3 class="mt-4 d-inline-block text-primary text-uppercase border-bottom border-5">Children</h3>
-            <div class="row">
-                <?php
-                $q = mysqli_query($conn, "SELECT * FROM `children` WHERE `parent_id` = $id ");
-                while ($child = mysqli_fetch_array($q)) {
-                ?>
-                    <div class="col-md-6">
-                        <div class="card mb-4 shadow-sm rounded-3" style="transition: transform 0.2s, box-shadow 0.2s; ">
-                            <div class="card-body p-4">
-                                <h5 class="card-title text-primary"><?php echo $child[2] ?></h5>
-                                <p class="card-text"><strong>Last Name:</strong> <?php echo $child[3] ?></p>
-                                <p class="card-text"><strong>Date of Birth:</strong> <?php echo $child[4] ?></p>
-                                <p class="card-text"><strong>Gender:</strong> <?php echo $child[5] ?></p>
-                                <p class="card-text"><strong>Blood Group:</strong> <?php echo $child[6] ?></p>
-                                <p class="card-text"><strong>Medical Condition:</strong> <?php echo $child[7] ?></p>
-                            </div>
-                        </div>
-                    </div>
-                <?php
-                }
-                ?>
-            </div>
-
-            <div class="table-responsive mt-4">
-                <?php
-                $q = mysqli_query($conn, "SELECT * FROM `appointments` where parent_id='$id';");
-                while ($data = mysqli_fetch_array($q)) {
-                ?>
-                    <h3 class="mt-4 d-inline-block text-primary text-uppercase border-bottom border-5">Appointment</h3>
-                    <div class="row">
-                        <div class="container mt-4">
-                            <div class="row">
-                                <?php
-                                $q = mysqli_query($conn, "SELECT * FROM `appointments`");
-                                while ($data = mysqli_fetch_array($q)) {
-                                ?>
-                                    <div class="col-md-6">
-                                        <div class="card mb-4 shadow-sm rounded-3">
-                                            <div class="card-body p-4">
-
-                                                <?php
-                                                $parent_id = $data[12];
-                                                $query1 = mysqli_query($conn, "SELECT * FROM `parents` WHERE id='$parent_id'");
-                                                while ($qr = mysqli_fetch_array($query1)) {
-                                                ?>
-                                                    <h5 class="card-title text-primary"><?php echo $qr[1]; ?> (Parent)</h5>
-                                                <?php } // Closing the parent loop 
-                                                ?>
-
-                                                <?php
-                                                $child_id = $data[3];
-                                                $query1 = mysqli_query($conn, "SELECT * FROM `children` WHERE id='$child_id'");
-                                                while ($qr = mysqli_fetch_array($query1)) {
-                                                ?>
-                                                    <p class="card-text"><strong>Child Name:</strong>
-                                                        <?php echo $qr['first_name']; ?></p>
-                                                <?php } // Closing the child loop 
-                                                ?>
-
-                                                <?php
-                                                $hosid = $data[4];
-                                                $query1 = mysqli_query($conn, "SELECT * FROM `hospitals` WHERE id=$hosid;");
-                                                while ($qr = mysqli_fetch_array($query1)) {
-                                                ?>
-                                                    <p class="card-text"><strong>Hospital Name:</strong> <?php echo $qr['2']; ?></p>
-                                                <?php } // Closing the hospital loop 
-                                                ?>
-
-                                                <?php
-                                                $hosid = $data[5];
-                                                $query1 = mysqli_query($conn, "SELECT * FROM `vaccines` WHERE id=$hosid;");
-                                                while ($qr = mysqli_fetch_array($query1)) {
-                                                ?>
-                                                    <p class="card-text"><strong>Vaccine Name:</strong> <?php echo $qr[1] ?></p>
-                                                <?php } // Closing the vaccine loop 
-                                                ?>
-
-                                                <p class="card-text"><strong>Status:</strong> <?php echo $data[9]; ?></p>
-                                                <p class="card-text"><strong>Appointment Date:</strong> <?php echo $data[7]; ?></p>
-                                                
-                                            </div>
-                                        </div>
-                                    </div>
-                            <?php }
-                            } // Closing the appointments loop 
-                            ?>
-                            </div>
-                        </div>
-                    </div>
-            </div>
-        </div>
+        <a href="appointments.php" class="btn btn-outline-primary w-100 mt-3">Track Appointments</a>
+      </div>
     </div>
+    <div class="col-lg-8">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h3 mb-0">Registered Children</h2>
+        <a href="add_child.php" class="btn btn-primary px-4"><i class="fa fa-plus me-2"></i>Add Child</a>
+      </div>
+      <?php if (!$children): ?>
+        <div class="vax-panel text-center py-5">
+          <p class="text-muted mb-3">No children registered yet. Add a child to start booking vaccinations.</p>
+          <a href="add_child.php" class="btn btn-primary px-4">Register Child</a>
+        </div>
+      <?php else: ?>
+        <div class="row g-4">
+          <?php foreach ($children as $child): ?>
+            <div class="col-md-6"><article class="vax-card h-100 p-4">
+              <h3 class="h5 text-primary"><?= htmlspecialchars(trim($child['first_name'].' '.$child['last_name'])) ?></h3>
+              <p class="mb-1"><strong>Date of birth:</strong> <?= htmlspecialchars(date('M d, Y', strtotime($child['dob']))) ?></p>
+              <p class="mb-1"><strong>Gender:</strong> <?= htmlspecialchars(ucfirst($child['gender'])) ?></p>
+              <p class="mb-1"><strong>Blood group:</strong> <?= htmlspecialchars($child['blood_group'] ?: '—') ?></p>
+              <p class="mb-0"><strong>Medical conditions:</strong> <?= htmlspecialchars($child['medical_conditions'] ?: 'None recorded') ?></p>
+            </article></div>
+          <?php endforeach; ?>
+        </div>
+      <?php endif; ?>
+    </div>
+  </div>
 </div>
-
-<?php
-include("footer.php");
-?>
-</body>
-
-</html>
+<?php include __DIR__ . '/footer.php'; ?>

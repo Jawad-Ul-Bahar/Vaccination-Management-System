@@ -1,6 +1,10 @@
 <?php
 include('searchforindex.php');
 include("header.php");
+$vaxStats = $conn->query("SELECT
+    (SELECT COUNT(*) FROM hospitals WHERE status='active') AS hospitals,
+    (SELECT COALESCE(SUM(vaccines_qty),0) FROM vaccines WHERE status='available') AS doses,
+    (SELECT COUNT(*) FROM appointments WHERE status='completed') AS completed")->fetch_assoc();
 // if ($_SESSION['role'] !== "parent") {
 //     echo ("<script> location.assign('login.php')</script>");
 // } else {    
@@ -8,18 +12,21 @@ include("header.php");
 ?>
 
 <!-- Hero Start -->
-<div class="container-fluid bg-primary py-5 mb-5 vaccine-header"
-    style="background-image: url('https://www.cabinet-zenou.fr/images/blog/91_l-employeur-peut-il-obliger-son-salarie-de-se-vacciner-contre-le-virus-covid-19.jpg'); background-size: cover; background-position: center;">
+<div class="container-fluid py-5 mb-5 vax-hero">
     <div class="container py-5">
         <div class="row justify-content-start">
             <div class="col-lg-8 text-center text-lg-start">
-                <h5 class="d-inline-block text-primary text-uppercase border-bottom border-5"
-                    style="border-color: rgba(256, 256, 256, .3) !important;">Vaccination Saves Lives</h5>
-                <h3 class="display-1 text-white mb-md-4">Protect your child Protect their future.</h3>
+                <span class="vax-eyebrow" style="color:#bff0e4;border-color:#2dd4bf">VaxiCare — Vaccination Management System</span>
+                <h1 class="display-1 text-white mb-md-4">Protect your child.<br>Protect their future.</h1>
+                <p class="mb-4">Find hospitals, check live vaccine stock, book an appointment in minutes and track approval until the vaccination is completed.</p>
                 <div class="pt-2">
-                    <a href="search-hospital.php" class="btn btn-light rounded-pill py-md-3 px-md-5 mx-2">Find A Hospital</a>
-                    <!-- <a href="sear" class="btn btn-outline-light rounded-pill py-md-3 px-md-5 mx-2">Make an
-                        Appointment</a> -->
+                    <a href="appointment.php" class="btn btn-light rounded-pill py-md-3 px-md-5 mx-2">Book Appointment</a>
+                    <a href="search-vaccines.php" class="btn btn-outline-light rounded-pill py-md-3 px-md-5 mx-2">Check Vaccine Stock</a>
+                </div>
+                <div class="row g-3 mt-4" style="max-width:640px">
+                    <div class="col-4"><div class="vax-stat"><strong><?= (int)$vaxStats['hospitals'] ?></strong>Active hospitals</div></div>
+                    <div class="col-4"><div class="vax-stat"><strong><?= (int)$vaxStats['doses'] ?></strong>Doses in stock</div></div>
+                    <div class="col-4"><div class="vax-stat"><strong><?= (int)$vaxStats['completed'] ?></strong>Completed vaccinations</div></div>
                 </div>
             </div>
         </div>
@@ -30,9 +37,9 @@ include("header.php");
 <div>
     <div class="container py-5">
         <div class="text-center mx-auto mb-5" style="max-width: 500px;">
-            <h5 class="d-inline-block text-white text-uppercase border-bottom border-5">Find A Hospital & Vaccines</h5>
+            <span class="vax-eyebrow">Live Search</span>
             <h1 class="display-4 mb-4">Find Hospitals & Vaccines</h1>
-            <h5 class="text-white fw-normal">Discover the nearest hospitals and available vaccines. Stay healthy with the best care options nearby.</h5>
+            <p class="text-muted">Search active hospitals or vaccines with real stock counts from the VaxiCare database.</p>
         </div>
         <div class="mx-auto" style="width: 100%; max-width: 600px;">
             <!-- Search Form -->
@@ -69,7 +76,7 @@ include("header.php");
             <div class="col-lg-7">
                 <div class="mb-4">
                     <h5 class="d-inline-block text-primary text-uppercase border-bottom border-5">About Us</h5>
-                    <h1 class="display-4">Best Medical Care For Yourself and Your Family</h1>
+                    <h1 class="display-4">Vaccination care, organised for your family</h1>
                 </div>
                 <p>At our website, we provide top-quality healthcare services, prioritizing the well-being of you and
                     your loved ones. Our team is committed to delivering exceptional care, from routine checkups to
@@ -227,9 +234,9 @@ include("header.php");
                                         <i class="fa fa-quote-left fa-2x text-primary"></i>
                                     </div>
                                 </div>
-                                <p class="fs-4 fw-normal"><?php echo $query1['user_feedback'] ?></p>
+                                <p class="fs-4 fw-normal"><?php echo htmlspecialchars($query1['user_feedback']) ?></p>
                                 <hr class="w-25 mx-auto">
-                                <h3><?php echo $query1['user_name'] ?></h3>
+                                <h3><?php echo htmlspecialchars($query1['user_name']) ?></h3>
 
                             </div>
                         <?php } ?>
@@ -262,8 +269,8 @@ if (isset($_SESSION['parent_id']) == null) {
                         how we’re doing, we want to hear from you. Your input allows us to better understand your needs and
                         ensure we’re offering the best possible service for you and your family. Please take a moment to
                         share your thoughts with us – your voice makes a difference!</p>
-                    <a class="btn btn-dark rounded-pill py-3 px-5 me-3" href="">Contact Support</a>
-                    <a class="btn btn-outline-dark rounded-pill py-3 px-5" href="">Learn More</a>
+                    <a class="btn btn-dark rounded-pill py-3 px-5 me-3" href="contact.php">Contact Support</a>
+                    <a class="btn btn-outline-dark rounded-pill py-3 px-5" href="about.php">About VaxiCare</a>
                 </div>
                 <div class="col-lg-6">
                     <div class="bg-white text-center rounded p-5">
@@ -298,7 +305,10 @@ if (isset($_SESSION['parent_id']) == null) {
                         $uemail = $_SESSION['email'];
                         $ufeed = $_POST['usr_feedback'];
                         $uexp = $_POST['usr_exp'];
-                        $q = mysqli_query($conn, "INSERT INTO `feedback`(`user_name`, `user_email`, `user_feedback`, `user_exp`) VALUES ('$uname','$uemail','$ufeed','$uexp')");
+                        $stmt = $conn->prepare("INSERT INTO `feedback`(`user_name`, `user_email`, `user_feedback`, `user_exp`) VALUES (?, ?, ?, ?)");
+                        $stmt->bind_param('ssss', $uname, $uemail, $ufeed, $uexp);
+                        $q = $stmt->execute();
+                        $stmt->close();
 
                         if ($q) {
                             echo ("<script> alert('Thanks for your Feedback')</script>");

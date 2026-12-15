@@ -26,24 +26,24 @@ if (isset($_POST["signup"])) {
         $errors[] = "Phone number must be exactly 10 digits.";
     }
 
-    $checkUser = mysqli_query($conn, "SELECT * FROM users WHERE username='$username'");
+    $stmt = $conn->prepare("SELECT id FROM users WHERE username = ? OR email = ? LIMIT 1");
+    $stmt->bind_param('ss', $username, $email); $stmt->execute();
+    $checkUser = $stmt->get_result(); $stmt->close();
     if (mysqli_num_rows($checkUser) > 0) {
         $errors[] = "Username is already taken.";
     }
 
     if (empty($errors)) {
-        $username = mysqli_real_escape_string($conn, $username);
-        $email = mysqli_real_escape_string($conn, $email);
-        $pass = mysqli_real_escape_string($conn, $pass); 
-        $number = mysqli_real_escape_string($conn, $number);
-
-        $q = mysqli_query($conn, "INSERT INTO users (username, password, email, phone, role) 
-            VALUES ('$username', '$pass', '$email', '$number', '$role')");
+        $hash = password_hash($pass, PASSWORD_DEFAULT);
+        $fullName = $username;
+        $stmt = $conn->prepare("INSERT INTO users (username, password, email, role, full_name, phone) VALUES (?, ?, ?, ?, ?, ?)");
+        $stmt->bind_param('ssssss', $username, $hash, $email, $role, $fullName, $number);
+        $q = $stmt->execute(); $stmt->close();
 
         if ($q) {
-            echo "<script>alert('Registration successful!'); location.assign('index.php');</script>";
+            echo "<script>alert('Registration successful!'); location.assign('login.php');</script>";
         } else {
-            echo "<script>alert('Error: " . mysqli_error($conn) . "');</script>";
+            echo "<script>alert('Registration could not be completed.');</script>";
         }
     } else {
         echo "<script>alert('" . implode("\\n", $errors) . "');</script>";
@@ -62,7 +62,7 @@ if (isset($_POST["signup"])) {
     <link rel="stylesheet" type="text/css" href="assets/css/style.css">
     <style>
     body{
-        background-color: #009efb !important;
+        background: linear-gradient(140deg,#0b2a4a,#0b7d6c) !important;
     }
 </style>
 </head>

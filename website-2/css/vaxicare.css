@@ -1,0 +1,74 @@
+/* VaxiCare — Vaccination Management System polish layer.
+   Loaded after the base template styles so the product identity,
+   spacing and interactive states stay consistent on every page. */
+:root{
+  --vax-navy:#0b2a4a; --vax-teal:#0e9f8a; --vax-teal-dark:#0b7d6c;
+  --vax-sky:#e8f6f3; --vax-ink:#17324f; --vax-muted:#5b7186;
+  --vax-radius:18px; --vax-shadow:0 14px 34px rgba(11,42,74,.12);
+}
+body{color:var(--vax-ink);background:#fbfdfd}
+h1,h2,h3,h4{color:var(--vax-navy);letter-spacing:-.01em}
+.text-primary{color:var(--vax-teal-dark)!important}
+.btn-primary{background:linear-gradient(135deg,var(--vax-teal),var(--vax-teal-dark));border-color:transparent;box-shadow:0 8px 20px rgba(14,159,138,.28)}
+.btn-primary:hover,.btn-primary:focus{background:linear-gradient(135deg,var(--vax-teal-dark),var(--vax-navy));border-color:transparent}
+.btn{border-radius:999px;font-weight:600}
+.form-control,.form-select{border-radius:12px!important}
+.form-control:focus,.form-select:focus{border-color:var(--vax-teal)!important;box-shadow:0 0 0 .22rem rgba(14,159,138,.18)!important}
+.vax-topbar{background:var(--vax-navy);color:#dceef5;font-size:.9rem}
+.vax-topbar a{color:#fff;text-decoration:none;font-weight:600}
+.vax-nav{box-shadow:0 6px 24px rgba(11,42,74,.08)}
+.vax-brand{display:flex;align-items:center;gap:.65rem;text-decoration:none}
+.vax-brand-mark{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:1.25rem;background:linear-gradient(135deg,var(--vax-teal),var(--vax-navy));box-shadow:0 8px 18px rgba(14,159,138,.35)}
+.vax-brand-name{font-size:1.55rem;font-weight:800;color:var(--vax-navy);line-height:1}
+.vax-brand-sub{display:block;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--vax-teal-dark);margin-top:.2rem}
+.navbar .nav-link{font-weight:600;color:var(--vax-ink)!important;padding:.55rem .8rem!important;border-radius:999px}
+.navbar .nav-link:hover,.navbar .nav-link.active{background:var(--vax-sky);color:var(--vax-teal-dark)!important}
+.vax-hero{background:linear-gradient(100deg,rgba(7,35,61,.94) 0%,rgba(11,90,92,.88) 55%,rgba(14,159,138,.72) 100%),url('../img/hero.jpg') center/cover!important}
+.vax-hero .display-1{font-size:clamp(2.4rem,5vw,4.3rem);font-weight:800;line-height:1.05}
+.vax-hero p{color:#e6f4f1;font-size:1.12rem;max-width:620px}
+.vax-stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);border-radius:var(--vax-radius);padding:1rem 1.2rem;color:#fff}
+.vax-stat strong{display:block;font-size:1.6rem;line-height:1}
+.vax-card,.hospital-card,.vaccine-card{background:#fff!important;border:1px solid #e2eeea;border-radius:var(--vax-radius)!important;box-shadow:var(--vax-shadow)}
+.hospital-card,.vaccine-card{transition:transform .18s ease,box-shadow .18s ease}
+.hospital-card:hover,.vaccine-card:hover{transform:translateY(-3px)}
+.vax-panel{background:#fff;border:1px solid #e2eeea;border-radius:24px;box-shadow:var(--vax-shadow);padding:2rem}
+.vax-eyebrow{display:inline-block;color:var(--vax-teal-dark);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;border-bottom:4px solid var(--vax-teal);padding-bottom:.35rem;margin-bottom:1rem}
+.status-badge{display:inline-block;padding:.32rem .75rem;border-radius:999px;font-size:.8rem;font-weight:800;text-transform:capitalize}
+.status-pending{background:#fff3cd;color:#7a5b00}.status-approved{background:#d7f0e8;color:#0b6b5a}
+.status-completed{background:#dbeafe;color:#1d4ed8}.status-rejected{background:#fee2e2;color:#b91c1c}
+.status-available{background:#d7f0e8;color:#0b6b5a}.status-unavailable{background:#fee2e2;color:#b91c1c}
+.vax-footer{background:linear-gradient(160deg,#08233d,#0b3b4a)!important}
+.vax-footer h4{color:#fff}.vax-footer a{color:#cfe6e1;text-decoration:none}.vax-footer a:hover{color:#fff}
+.vax-flash{border-radius:14px;padding:1rem 1.25rem;font-weight:600}
+/* Assistant widget */
+.vax-assistant-btn{position:fixed;right:22px;bottom:22px;z-index:1050;border:0;border-radius:999px;padding:.85rem 1.25rem;color:#fff;font-weight:800;background:linear-gradient(135deg,var(--vax-teal),var(--vax-navy));box-shadow:0 16px 34px rgba(11,42,74,.32)}
+.vax-assistant-btn:hover{transform:translateY(-2px)}
+.vax-assistant{position:fixed;right:22px;bottom:92px;z-index:1050;width:min(390px,calc(100vw - 32px));height:min(560px,calc(100vh - 120px));display:none;flex-direction:column;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 28px 70px rgba(11,42,74,.35);border:1px solid #dcebe7}
+.vax-assistant.open{display:flex}
+.vax-assistant-head{background:linear-gradient(135deg,var(--vax-navy),var(--vax-teal-dark));color:#fff;padding:1rem 1.2rem}
+.vax-assistant-head strong{font-size:1.05rem}.vax-assistant-head small{display:block;color:#d7efe9;margin-top:.15rem}
+.vax-assistant-log{flex:1;overflow-y:auto;padding:1rem;background:#f4faf8;display:flex;flex-direction:column;gap:.65rem}
+.vax-msg{max-width:88%;padding:.7rem .9rem;border-radius:16px;line-height:1.45;white-space:pre-line;font-size:.94rem}
+.vax-msg.bot{background:#fff;border:1px solid #e0ede9;align-self:flex-start;border-bottom-left-radius:4px}
+.vax-msg.user{background:var(--vax-teal-dark);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.vax-chips{display:flex;flex-wrap:wrap;gap:.45rem;padding:.65rem .8rem;background:#f4faf8;border-top:1px solid #e0ede9}
+.vax-chip{border:1px solid #bfe0d8;background:#fff;color:var(--vax-teal-dark);border-radius:999px;padding:.35rem .7rem;font-size:.82rem;font-weight:700}
+.vax-chip:hover{background:var(--vax-sky)}
+.vax-assistant-form{display:flex;gap:.5rem;padding:.8rem;border-top:1px solid #e0ede9;background:#fff}
+.vax-assistant-form input{flex:1}
+@media (max-width:576px){.vax-panel{padding:1.25rem}.vax-brand-sub{display:none}}
+
+.navbar .nav-link,.navbar .btn{white-space:nowrap}
+.navbar .nav-link{font-size:.96rem;padding:.5rem .62rem!important}
+.vax-brand-name{font-size:1.42rem}
+.vax-panel .form-control,.vax-panel .form-select{height:auto;min-height:52px}
+.vax-assistant-form input{min-width:0}
+@media (max-width:1200px){.vax-brand-sub{display:none}.navbar .nav-link{font-size:.9rem;padding:.45rem .45rem!important}}
+
+.btn{width:auto}
+.btn.w-100{width:100%}
+.vax-brand-mark svg{width:24px;height:24px;fill:#fff}
+.navbar-nav{align-items:center}
+@media (max-width:1400px){.vax-topbar{display:none!important}}
+.btn.btn-primary,.btn.btn-outline-primary,.btn.btn-outline-secondary{width:auto}
+.btn.btn-primary.w-100{width:100%}

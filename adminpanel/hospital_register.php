@@ -11,7 +11,7 @@ include("connection.php");
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0">
     <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicon.ico">
-    <title>Preclinic - Medical & Hospital - Bootstrap 4 Admin Template</title>
+    <title>VaxiCare — Vaccination Management System</title>
     <link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css">
     <link rel="stylesheet" type="text/css" href="assets/css/font-awesome.min.css">
     <link rel="stylesheet" type="text/css" href="assets/css/style.css">
@@ -72,12 +72,16 @@ if (isset($_POST["sinup"])) {
     $number = $_POST["number"];
     $address = $_POST["address"];
 
-    $checkUser = mysqli_query($conn, "SELECT * FROM hospitals WHERE email='$email' OR hospital_name='$hosname'");
-    
+    $stmt = $conn->prepare("SELECT id FROM hospitals WHERE email = ? OR hospital_name = ? LIMIT 1");
+    $stmt->bind_param('ss', $email, $hosname); $stmt->execute();
+    $checkUser = $stmt->get_result(); $stmt->close();
     if (mysqli_num_rows($checkUser) > 0) {
         echo "<script>alert('Error: Hospital name or email already exists. Please use a different one.');</script>";
     } else {
-        $q = mysqli_query($conn, "INSERT INTO `hospitals`(`hospital_name`, `address`, `phone`, `email`, `password`) VALUES ('$hosname','$address','$number','$email','$pass')");
+        $hash = password_hash($pass, PASSWORD_DEFAULT);
+        $stmt = $conn->prepare("INSERT INTO `hospitals`(`hospital_name`, `address`, `phone`, `email`, `password`, `role`, `status`) VALUES (?, ?, ?, ?, ?, 'hospital', 'active')");
+        $stmt->bind_param('sssss', $hosname, $address, $number, $email, $hash);
+        $q = $stmt->execute(); $stmt->close();
 
         if ($q) {
             echo "<script>alert('Hospital registration successful');

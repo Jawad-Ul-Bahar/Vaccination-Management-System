@@ -1,77 +1,60 @@
- <!-- Footer Start -->
- <div class="container-fluid bg-dark text-light mt-5 py-5">
-     <div class="container py-5">
-         <div class="row g-5">
-             <div class="col-lg-3 col-md-6">
-                 <h4 class="d-inline-block text-primary text-uppercase border-bottom border-5 border-secondary mb-4">Get In Touch</h4>
-                 <p class="mb-4">Feel free to reach out! Whether you have questions, need assistance, or just want to connect, we’re here to help. Drop us a message, and we'll get back to you as soon as possible.</p>
-                 <p class="mb-2"><i class="fa fa-map-marker-alt text-primary me-3"></i>123 Street, New York, USA</p>
-                 <p class="mb-2"><i class="fa fa-envelope text-primary me-3"></i>info@example.com</p>
-                 <p class="mb-0"><i class="fa fa-phone-alt text-primary me-3"></i>+012 345 67890</p>
-             </div>
-             <div class="col-lg-3 col-md-6">
-                 <h4 class="d-inline-block text-primary text-uppercase border-bottom border-5 border-secondary mb-4">Quick Links</h4>
-                 <div class="d-flex flex-column justify-content-start">
-                     <a class="text-light mb-2" href="index.php"><i class="fa fa-angle-right me-2"></i>Home</a>
-                     <a class="text-light mb-2" href="add_child.php"><i class="fa fa-angle-right me-2"></i>Register Child</a>
-                     <a class="text-light mb-2" href="contact.php"><i class="fa fa-angle-right me-2"></i>Contact us </a>
-                     <a class="text-light mb-2" href="profile.php"><i class="fa fa-angle-right me-2"></i>Your Profile</a>
-                    
-                   
-                 </div>
-             </div>
-             <div class="col-lg-3 col-md-6">
-                 <h4 class="d-inline-block text-primary text-uppercase border-bottom border-5 border-secondary mb-4">Popular Links</h4>
-                 <div class="d-flex flex-column justify-content-start">
-                     <a class="text-light mb-2" href="vaccine_report.php"><i class="fa fa-angle-right me-2"></i>Report</a>
-                     <a class="text-light mb-2" href="search-hospital.php"><i class="fa fa-angle-right me-2"></i>Search Hospital</a>
-                     <a class="text-light mb-2" href="appointment.php"><i class="fa fa-angle-right me-2"></i>Appointment</a>
-                     <a class="text-light mb-2" href="search-vaccines.php"><i class="fa fa-angle-right me-2"></i>Search Vaccine</a>
-                     <a class="text-light" href="signup.php"><i class="fa fa-angle-right me-2"></i>Sign up</a>
-                 </div>
-             </div>
-             <div class="col-lg-3 col-md-6">
-                 <h4 class="d-inline-block text-primary text-uppercase border-bottom border-5 border-secondary mb-4">Newsletter</h4>
-                 <!-- <form action="">
-                     <div class="input-group">
-                         <input type="text" class="form-control p-3 border-0" placeholder="Your Email Address">
-                         <button class="btn btn-primary">Sign Up</button>
-                     </div>
-                 </form> -->
-                 <h6 class="text-primary text-uppercase mt-4 mb-3">Follow Us</h6>
-                 <div class="d-flex">
-                     <a class="btn btn-lg btn-primary btn-lg-square rounded-circle me-2" href="https://x.com/?lang=en"><i class="fab fa-twitter"></i></a>
-                     <a class="btn btn-lg btn-primary btn-lg-square rounded-circle me-2" href="https://www.facebook.com/login/"><i class="fab fa-facebook-f"></i></a>
-                     <a class="btn btn-lg btn-primary btn-lg-square rounded-circle me-2" href="https://pk.linkedin.com/"><i class="fab fa-linkedin-in"></i></a>
-                     <a class="btn btn-lg btn-primary btn-lg-square rounded-circle" href="https://www.instagram.com/accounts/login/?hl=en"><i class="fab fa-instagram"></i></a>
-                 </div>
-             </div>
-         </div>
-     </div>
- </div>
- <div class="container-fluid bg-dark text-light border-top border-secondary py-4">
-     <div class="container">
-         <div class="row g-5">
-             <div class="col-md-6 text-center text-md-start">
-                 <p class="mb-md-0">&copy; <a class="text-primary" href="#">Your Site Name</a>. All Rights Reserved.</p>
-             </div>
+<!-- Footer Start -->
+<footer class="container-fluid vax-footer text-light mt-5 pt-5">
+    <div class="container py-4">
+        <div class="row g-5">
+            <div class="col-lg-4 col-md-6">
+                <a href="index.php" class="vax-brand mb-3">
+                    <span class="vax-brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3zm-1.2 5v3.8H7v2.4h3.8V17h2.4v-3.8H17v-2.4h-3.8V7h-2.4z"/></svg></span>
+                    <span>
+                        <span class="vax-brand-name" style="color:#fff">VaxiCare</span>
+                        <span class="vax-brand-sub">Vaccination Management</span>
+                    </span>
+                </a>
+                <p class="mb-0">One place for parents to find hospitals, check live vaccine availability, book appointments and track every vaccination record.</p>
+            </div>
+            <div class="col-lg-2 col-md-6">
+                <h4 class="mb-4">Parents</h4>
+                <div class="d-flex flex-column">
+                    <a class="mb-2" href="signup.php">Create account</a>
+                    <a class="mb-2" href="add_child.php">Register child</a>
+                    <a class="mb-2" href="appointment.php">Book appointment</a>
+                    <a class="mb-2" href="appointments.php">My appointments</a>
+                    <a href="vaccine_report.php">Vaccination reports</a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <h4 class="mb-4">Find Care</h4>
+                <div class="d-flex flex-column">
+                    <a class="mb-2" href="search-hospital.php">Search hospitals</a>
+                    <a class="mb-2" href="search-vaccines.php">Search vaccines</a>
+                    <a class="mb-2" href="about.php">About VaxiCare</a>
+                    <a href="contact.php">Contact</a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <h4 class="mb-4">Hospitals &amp; Admin</h4>
+                <p>Hospitals manage vaccine stock and approve appointments from the panel. Administrators oversee hospitals, vaccines and parent requests.</p>
+                <a class="btn btn-light rounded-pill px-4" href="../adminpanel/login.php">Hospital / Admin Login</a>
+            </div>
+        </div>
+    </div>
+    <div class="container border-top border-secondary py-4 d-flex flex-wrap justify-content-between gap-2">
+        <span>&copy; <?= date('Y') ?> VaxiCare — Vaccination Management System.</span>
+        <span>Built by Jawad Ul Bahar</span>
+    </div>
+</footer>
+<!-- Footer End -->
 
-         </div>
-     </div>
- </div>
- <!-- Footer End -->
+<?php include __DIR__ . '/assistant-widget.php'; ?>
 
- <!-- JavaScript Libraries -->
- <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
- <script src="lib/easing/easing.min.js"></script>
- <script src="lib/waypoints/waypoints.min.js"></script>
- <script src="lib/owlcarousel/owl.carousel.min.js"></script>
- <script src="lib/tempusdominus/js/moment.min.js"></script>
- <script src="lib/tempusdominus/js/moment-timezone.min.js"></script>
- <script src="lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
-
- <!-- Template Javascript -->
- <script src="js/main.js"></script>
-
- </html>
+<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="lib/easing/easing.min.js"></script>
+<script src="lib/waypoints/waypoints.min.js"></script>
+<script src="lib/owlcarousel/owl.carousel.min.js"></script>
+<script src="lib/tempusdominus/js/moment.min.js"></script>
+<script src="lib/tempusdominus/js/moment-timezone.min.js"></script>
+<script src="lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

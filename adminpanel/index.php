@@ -12,7 +12,7 @@ if (isset($_SESSION['username']) == null) {
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0">
         <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicon.ico">
-        <title>Preclinic - Medical & Hospital - Bootstrap 4 Admin Template</title>
+        <title>VaxiCare — Vaccination Management System</title>
         <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
         <link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css">
         <link rel="stylesheet" type="text/css" href="assets/css/font-awesome.min.css">
@@ -116,10 +116,10 @@ if (isset($_SESSION['username']) == null) {
                                     <div class="dash-widget-info text-right">
                                         <h3> <?php
                                                 echo "<br><br>";
-                                                echo "<p><small><b>Registered Children.</b></small></p>";
+                                                echo "<p><small><b>Registered Children</b></small></p>";
                                                 $q = mysqli_query($conn, "SELECT * FROM `children`");
                                                 $count = mysqli_num_rows($q);
-                                                echo "<i class='fas fa-child' style='font-size:48px;color:#009efb'></i> => " . $count;
+                                                echo "<i class='fas fa-child' style='font-size:48px;color:#009efb'></i> " . $count;
 
                                                 ?></h3>
                                         <span class="widget-title1">Registered Children <i class="fa fa-check"
@@ -134,10 +134,10 @@ if (isset($_SESSION['username']) == null) {
                                         <h3>
                                             <?php
                                             echo "<br><br>";
-                                            echo "<p><small><b>Availability of vaccines.</b></small></p>";
+                                            echo "<p><small><b>Available Vaccine Types</b></small></p>";
                                             $q = mysqli_query($conn, "SELECT status FROM `vaccines` WHERE status='available' and hospital_id='$hospital_id';");
                                             $count = mysqli_num_rows($q);
-                                            echo "<i class='fas fa-syringe' style='font-size:48px;color:#28a745'></i> => " . $count;
+                                            echo "<i class='fas fa-syringe' style='font-size:48px;color:#28a745'></i> " . $count;
 
                                             ?>
                                         </h3>
@@ -152,10 +152,10 @@ if (isset($_SESSION['username']) == null) {
                                     <div class="dash-widget-info text-right">
                                         <h3> <?php
                                                 echo "<br><br>";
-                                                echo "<p><small><b>The pending vaccines</b></small></p>";
+                                                echo "<p><small><b>Pending Appointments</b></small></p>";
                                                 $q = mysqli_query($conn, "SELECT status FROM `appointments` WHERE status='pending' and hospital_id='$hospital_id';");
                                                 $count = mysqli_num_rows($q);
-                                                echo "<i class='fas fa-clock-o' style='font-size:48px;color:rgb(118, 144, 155)'></i> => " . $count;
+                                                echo "<i class='fas fa-clock-o' style='font-size:48px;color:rgb(118, 144, 155)'></i> " . $count;
 
                                                 ?></h3>
                                         <span class="widget-title3">Pending Vaccinations <i class="fa fa-check"
@@ -169,10 +169,10 @@ if (isset($_SESSION['username']) == null) {
                                     <div class="dash-widget-info text-right">
                                         <h3> <?php
                                                 echo "<br><br>";
-                                                echo "<p><small><b>Completed vaccines.</b></small></p>";
+                                                echo "<p><small><b>Completed Vaccinations</b></small></p>";
                                                 $q = mysqli_query($conn, "SELECT status FROM `appointments` WHERE status='completed' and hospital_id='$hospital_id';");
                                                 $count = mysqli_num_rows($q);
-                                                echo "<i class='fas fa-check-circle' style='font-size:48px;color:rgb(241, 185, 0)'></i> => " . $count;
+                                                echo "<i class='fas fa-check-circle' style='font-size:48px;color:rgb(241, 185, 0)'></i> " . $count;
 
                                                 ?></h3>
                                         <span class="widget-title4">Completed Vaccinations <i class="fa fa-check"
@@ -192,10 +192,10 @@ if (isset($_SESSION['username']) == null) {
                                     <div class="dash-widget-info text-right">
                                         <h3> <?php
                                                 echo "<br><br>";
-                                                echo "<p><small><b>Registered Children.</b></small></p>";
+                                                echo "<p><small><b>Registered Children</b></small></p>";
                                                 $q = mysqli_query($conn, "SELECT * FROM `children`");
                                                 $count = mysqli_num_rows($q);
-                                                echo "<i class='fas fa-child' style='font-size:48px;color:#009efb'></i> => " . $count;
+                                                echo "<i class='fas fa-child' style='font-size:48px;color:#009efb'></i> " . $count;
 
                                                 ?></h3>
                                         <span class="widget-title1">Registered Children <i class="fa fa-check"
@@ -210,10 +210,10 @@ if (isset($_SESSION['username']) == null) {
                                         <h3>
                                             <?php
                                             echo "<br><br>";
-                                            echo "<p><small><b>Availability of vaccines.</b></small></p>";
+                                            echo "<p><small><b>Available Vaccine Types</b></small></p>";
                                             $q = mysqli_query($conn, "SELECT status FROM `vaccines` WHERE status='available'");
                                             $count = mysqli_num_rows($q);
-                                            echo "<i class='fas fa-syringe' style='font-size:48px;color:#28a745'></i> => " . $count;
+                                            echo "<i class='fas fa-syringe' style='font-size:48px;color:#28a745'></i> " . $count;
 
                                             ?>
                                         </h3>
@@ -228,10 +228,10 @@ if (isset($_SESSION['username']) == null) {
                                     <div class="dash-widget-info text-right">
                                         <h3> <?php
                                                 echo "<br><br>";
-                                                echo "<p><small><b>The pending vaccines</b></small></p>";
+                                                echo "<p><small><b>Pending Appointments</b></small></p>";
                                                 $q = mysqli_query($conn, "SELECT status FROM `appointments` WHERE status='pending'");
                                                 $count = mysqli_num_rows($q);
-                                                echo "<i class='fas fa-clock-o' style='font-size:48px;color:rgb(118, 144, 155)'></i> => " . $count;
+                                                echo "<i class='fas fa-clock-o' style='font-size:48px;color:rgb(118, 144, 155)'></i> " . $count;
 
                                                 ?></h3>
                                         <span class="widget-title3">Pending Vaccinations <i class="fa fa-check"
@@ -245,10 +245,10 @@ if (isset($_SESSION['username']) == null) {
                                     <div class="dash-widget-info text-right">
                                         <h3> <?php
                                                 echo "<br><br>";
-                                                echo "<p><small><b>Completed vaccines.</b></small></p>";
+                                                echo "<p><small><b>Completed Vaccinations</b></small></p>";
                                                 $q = mysqli_query($conn, "SELECT status FROM `appointments` WHERE status='completed'");
                                                 $count = mysqli_num_rows($q);
-                                                echo "<i class='fas fa-check-circle' style='font-size:48px;color:rgb(241, 185, 0)'></i> => " . $count;
+                                                echo "<i class='fas fa-check-circle' style='font-size:48px;color:rgb(241, 185, 0)'></i> " . $count;
 
                                                 ?></h3>
                                         <span class="widget-title4">Completed Vaccinations <i class="fa fa-check"
@@ -259,34 +259,31 @@ if (isset($_SESSION['username']) == null) {
                         </div>
                     <?php              }
                     ?>
+                    <?php
+                    // Live operational summary (real database counts, no sample chart data).
+                    $vaxStatusCounts = ['pending' => 0, 'approved' => 0, 'completed' => 0, 'rejected' => 0];
+                    $vaxScope = (($_SESSION['userrole'] ?? '') === 'hospital') ? ' WHERE hospital_id = ' . (int) $_SESSION['user_id'] : '';
+                    $vaxRes = $conn->query("SELECT status, COUNT(*) AS c FROM appointments" . $vaxScope . " GROUP BY status");
+                    if ($vaxRes) { while ($vaxRow = $vaxRes->fetch_assoc()) { $vaxStatusCounts[$vaxRow['status']] = (int) $vaxRow['c']; } }
+                    $vaxLow = $conn->query("SELECT v.name, v.vaccines_qty, h.hospital_name FROM vaccines v JOIN hospitals h ON h.id = v.hospital_id" . str_replace('hospital_id', 'v.hospital_id', $vaxScope) . " ORDER BY v.vaccines_qty ASC LIMIT 5");
+                    ?>
                     <div class="row">
-                        <div class="col-12 col-md-6 col-lg-6 col-xl-6">
-                            <div class="card">
-                                <div class="card-body">
-                                    <div class="chart-title">
-                                        <h4>Patient Total</h4>
-                                        <span class="float-right"><i class="fa fa-caret-up" aria-hidden="true"></i> 15%
-                                            Higher than Last Month</span>
-                                    </div>
-                                    <canvas id="linegraph"></canvas>
-                                </div>
-                            </div>
+                        <div class="col-12 col-md-6">
+                            <div class="card"><div class="card-body">
+                                <h4>Appointments by Status</h4>
+                                <p class="mb-2"><span class="badge badge-warning">Pending</span> <strong><?= $vaxStatusCounts['pending'] ?></strong></p>
+                                <p class="mb-2"><span class="badge badge-success">Approved</span> <strong><?= $vaxStatusCounts['approved'] ?></strong></p>
+                                <p class="mb-2"><span class="badge badge-primary">Completed</span> <strong><?= $vaxStatusCounts['completed'] ?></strong></p>
+                                <p class="mb-0"><span class="badge badge-danger">Rejected</span> <strong><?= $vaxStatusCounts['rejected'] ?></strong></p>
+                            </div></div>
                         </div>
-                        <div class="col-12 col-md-6 col-lg-6 col-xl-6">
-                            <div class="card">
-                                <div class="card-body">
-                                    <div class="chart-title">
-                                        <h4>Patients In</h4>
-                                        <div class="float-right">
-                                            <ul class="chat-user-total">
-                                                <li><i class="fa fa-circle current-users" aria-hidden="true"></i>ICU</li>
-                                                <li><i class="fa fa-circle old-users" aria-hidden="true"></i> OPD</li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                    <canvas id="bargraph"></canvas>
-                                </div>
-                            </div>
+                        <div class="col-12 col-md-6">
+                            <div class="card"><div class="card-body">
+                                <h4>Lowest Vaccine Stock</h4>
+                                <?php if ($vaxLow) { while ($vaxRow = $vaxLow->fetch_assoc()) { ?>
+                                    <p class="mb-2"><?= htmlspecialchars($vaxRow['name']) ?> — <?= htmlspecialchars($vaxRow['hospital_name']) ?>: <strong><?= (int) $vaxRow['vaccines_qty'] ?> dose(s)</strong></p>
+                                <?php } } ?>
+                            </div></div>
                         </div>
                     </div>
                     <div class="row">

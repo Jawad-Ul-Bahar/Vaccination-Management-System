@@ -1,0 +1,16 @@
+# Local configuration and runtime files
+.env
+*.log
+uploads/
+website-2/uploads/
+adminpanel/uploads/
+
+# Dependencies / build output (none required, kept for safety)
+vendor/
+node_modules/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

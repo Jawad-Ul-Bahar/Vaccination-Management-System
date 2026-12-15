@@ -1,3 +1,7 @@
+<?php
+if (session_status() === PHP_SESSION_NONE) { session_start(); }
+if (($_SESSION['userrole'] ?? '') !== 'hospital') { header('Location: login.php'); exit; }
+?>
 <?php include('connection.php'); ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -5,7 +9,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0">
     <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicon.ico">
-    <title>Preclinic - Medical & Hospital - Bootstrap 4 Admin Template</title>
+    <title>VaxiCare — Vaccination Management System</title>
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css">
     <link rel="stylesheet" type="text/css" href="assets/css/font-awesome.min.css">
@@ -95,15 +99,17 @@ footer {
     <?php include('asside.php'); ?>
 
     <?php
-            if (isset($_GET['id'])&& isset($_POST['status'])) {
-                $id = $_GET['id'];
-                $status=$_POST['status'];
-                $update = mysqli_query($conn, "UPDATE `appointments` SET `status`='$status' WHERE id=$id");
-                if ($update) {
-                   $hospital_id=$_SESSION['user_id'];
-                     echo "<script>alert('Status Updated');
-                    location.assign('view_parent-reqhos.php?hosid=$hospital_id');
-                    </script>";
+            if (isset($_GET['id']) && isset($_POST['status'])) {
+                $id = (int)$_GET['id'];
+                $status = strtolower(trim((string)$_POST['status']));
+                $hospital_id = (int)($_SESSION['user_id'] ?? 0);
+                if (in_array($status, ['pending','approved','rejected','completed'], true) && $hospital_id > 0) {
+                    $stmt = $conn->prepare("UPDATE `appointments` SET `status` = ? WHERE id = ? AND hospital_id = ?");
+                    $stmt->bind_param('sii', $status, $id, $hospital_id);
+                    $update = $stmt->execute(); $stmt->close();
+                    if ($update) {
+                        echo "<script>alert('Status Updated'); location.assign('view_parent-reqhos.php?hosid=$hospital_id');</script>";
+                    }
                 }
             }
         
@@ -178,9 +184,9 @@ footer {
                 <div class="col-auto">
                     <select name="status" id="avl_unavl" class="form-control">
                         <option value=""> <?php echo $data[9]; ?> </option>
-                        <option value="Approved" class="text-primary">Approved</option>
-                        <option value="Rejected" class="text-danger">Rejected</option>
-                        <option value="Completed" class="text-success">Completed</option>
+                        <option value="approved" class="text-primary">Approved</option>
+                        <option value="rejected" class="text-danger">Rejected</option>
+                        <option value="completed" class="text-success">Completed</option>
                     </select>
                 </div>
                 <div class="col-auto">

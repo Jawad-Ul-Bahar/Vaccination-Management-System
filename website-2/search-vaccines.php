@@ -1,110 +1,42 @@
 <?php
-include("header.php");
-include("connection.php"); // Include your database connection file
-
-// Check the database connection
-if (!$conn) {
-    die('Connection failed: ' . mysqli_connect_error());
-}
-
-// Get the search term, sort order, and filter status from the GET request
-$search = isset($_GET['search']) ? mysqli_real_escape_string($conn, $_GET['search']) : '';
-$sort = isset($_GET['sort']) ? mysqli_real_escape_string($conn, $_GET['sort']) : 'name';
-$filter_status = isset($_GET['status']) ? mysqli_real_escape_string($conn, $_GET['status']) : '';
-
-// Build the base query
-$query = "SELECT * FROM vaccines WHERE name LIKE ?";
-
-// Add filtering if a status is selected
-if ($filter_status) {
-    $query .= " AND status = ?";
-}
-
-// Add sorting based on the selected column
-$query .= " ORDER BY $sort";
-
-// Prepare the SQL statement
-$stmt = mysqli_prepare($conn, $query);
-if ($stmt === false) {
-    die('MySQL prepare failed: ' . mysqli_error($conn)); // If preparation failed, show the error
-}
-
-// Bind parameters based on whether filter status is set
-$search_term = "%" . $search . "%"; // Add % to allow partial matching
-if ($filter_status) {
-    mysqli_stmt_bind_param($stmt, "ss", $search_term, $filter_status); // For two parameters: search and filter
-} else {
-    mysqli_stmt_bind_param($stmt, "s", $search_term); // For one parameter: search only
-}
-
-// Execute the query
-mysqli_stmt_execute($stmt);
-
-// Get the result
-$result = mysqli_stmt_get_result($stmt);
+include __DIR__ . '/header.php';
+$search = trim((string)($_GET['search'] ?? ''));
+$status = (string)($_GET['status'] ?? '');
+if (!in_array($status, ['', 'available', 'unavailable'], true)) $status = '';
+$sql = "SELECT v.id, v.name, v.vaccines_detail, v.vaccines_qty, v.status, h.id AS hospital_id, h.hospital_name, h.address
+        FROM vaccines v JOIN hospitals h ON h.id = v.hospital_id
+        WHERE v.name LIKE CONCAT('%',?,'%')";
+if ($status !== '') $sql .= ' AND v.status = ?';
+$sql .= ' ORDER BY v.vaccines_qty DESC, v.name';
+$stmt = $conn->prepare($sql);
+if ($status !== '') $stmt->bind_param('ss', $search, $status); else $stmt->bind_param('s', $search);
+$stmt->execute(); $vaccines = $stmt->get_result()->fetch_all(MYSQLI_ASSOC); $stmt->close();
 ?>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vaccine Search</title>
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-    <!-- Search, Sort, and Filter Form -->
-    <div class="container py-4">
-        <form method="GET" class="d-flex gap-2">
-            <input type="text" name="search" class="form-control" placeholder="Search vaccine..." value="<?php echo htmlspecialchars($search); ?>">
-            <select name="sort" class="form-control">
-                <option value="name" <?php echo ($sort == 'name') ? 'selected' : ''; ?>>Sort by Name</option>
-                <option value="status" <?php echo ($sort == 'status') ? 'selected' : ''; ?>>Sort by Status</option>
-            </select>
-            <select name="status" class="form-control">
-                <option value="">All Status</option>
-                <option value="Available" <?php echo ($filter_status == 'Available') ? 'selected' : ''; ?>>Available</option>
-                <option value="Unavailable" <?php echo ($filter_status == 'Unavailable') ? 'selected' : ''; ?>>Unavailable</option>
-            </select>
-            <button type="submit" class="btn btn-primary">Apply</button>
-        </form>
-    </div>
-
-    <!-- Vaccine List -->
-    <div class="container-fluid py-5">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-lg-8">
-                    <?php while ($vaccine = mysqli_fetch_assoc($result)): ?>
-                        <div class="vaccine-card bg-light rounded p-4 mb-3">
-                            <h3 class="text-center mb-3"><?php echo htmlspecialchars($vaccine['name']); ?></h3>
-                            <p><strong>Description:</strong> <?php echo htmlspecialchars($vaccine['vaccines_detail']); ?></p>
-                            <p><strong>Quantity:</strong> <?php echo htmlspecialchars($vaccine['vaccines_qty']); ?></p>
-                            <p><strong>Status:</strong>
-                                <span class="badge <?php echo ($vaccine['status'] === 'Available') ? 'bg-success' : 'bg-danger'; ?>">
-                                    <?php echo htmlspecialchars($vaccine['status']); ?>
-                                </span>
-                            </p>
-                            <div class="text-center">
-                                <a href="search-hospital.php" class="btn btn-primary rounded-pill py-2 px-4">View Hospital</a>
-                            </div>
-                        </div>
-                    <?php endwhile; ?>
-                    
-                    <?php if (mysqli_num_rows($result) == 0): ?>
-                        <div class="alert alert-warning text-center">No vaccines found.</div>
-                    <?php endif; ?>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <?php include("footer.php"); ?>
-
-    <?php
-    // Close the statement and connection
-    mysqli_stmt_close($stmt);
-    mysqli_close($conn);
-    ?>
-</body>
-</html>
+<div class="container py-5">
+  <span class="vax-eyebrow">Vaccines</span>
+  <h1 class="display-6 mb-2">Live vaccine availability</h1>
+  <p class="text-muted mb-4">Stock below is the real quantity in the database. Booking reserves one dose immediately.</p>
+  <form method="get" class="vax-panel mb-4"><div class="row g-3">
+    <div class="col-md-6"><input class="form-control py-3" name="search" value="<?= htmlspecialchars($search) ?>" placeholder="Search vaccine, e.g. Polio…"></div>
+    <div class="col-md-3"><select class="form-select py-3" name="status">
+      <option value="">All statuses</option>
+      <option value="available" <?= $status==='available'?'selected':'' ?>>Available</option>
+      <option value="unavailable" <?= $status==='unavailable'?'selected':'' ?>>Unavailable</option></select></div>
+    <div class="col-md-3"><button class="btn btn-primary w-100 py-3" type="submit">Search</button></div>
+  </div></form>
+  <?php if (!$vaccines): ?><div class="alert alert-warning vax-flash text-center">No vaccines match your search.</div><?php endif; ?>
+  <div class="row g-4">
+  <?php foreach ($vaccines as $v): $inStock = $v['status']==='available' && (int)$v['vaccines_qty']>0; ?>
+    <div class="col-md-6 col-xl-4"><article class="vaccine-card h-100 p-4">
+      <div class="d-flex justify-content-between gap-2 mb-3"><h2 class="h5 mb-0"><?= htmlspecialchars($v['name']) ?></h2>
+      <span class="status-badge status-<?= $inStock?'available':'unavailable' ?>"><?= $inStock?'available':'unavailable' ?></span></div>
+      <p class="text-muted"><?= htmlspecialchars($v['vaccines_detail'] ?: '') ?></p>
+      <p class="mb-1"><strong>Hospital:</strong> <?= htmlspecialchars($v['hospital_name']) ?></p>
+      <p class="mb-3"><strong>Stock:</strong> <?= (int)$v['vaccines_qty'] ?> dose(s)</p>
+      <?php if ($inStock): ?><a href="appointment.php?hid=<?= (int)$v['hospital_id'] ?>" class="btn btn-primary px-4">Book at this Hospital</a>
+      <?php else: ?><button class="btn btn-outline-secondary px-4" disabled>Out of Stock</button><?php endif; ?>
+    </article></div>
+  <?php endforeach; ?>
+  </div>
+</div>
+<?php include __DIR__ . '/footer.php'; ?>

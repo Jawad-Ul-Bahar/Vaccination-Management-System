@@ -1,262 +1,156 @@
-# 🏥 Online Vaccination Management System
+**Jawad Ul Bahar | Full-Stack AI Developer | Python • React • AI Automation | SQL & MongoDB**
 
-[![PHP](https://img.shields.io/badge/PHP-7.4+-blue.svg)](https://php.net)
-[![MySQL](https://img.shields.io/badge/MySQL-8.0+-orange.svg)](https://mysql.com)
-[![Bootstrap](https://img.shields.io/badge/Bootstrap-5.0+-purple.svg)](https://getbootstrap.com)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Status](https://img.shields.io/badge/Status-Active-brightgreen.svg)]()
+# VaxiCare — Vaccination Management System
 
-A comprehensive web-based vaccination management system that connects parents, hospitals, and administrators to streamline the vaccination process for children. This system provides an efficient platform for managing appointments, tracking vaccine availability, and maintaining vaccination records.
+[![PHP](https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white)](https://php.net)
+[![MySQL](https://img.shields.io/badge/MySQL%20%2F%20MariaDB-10.4%2B-4479A1?logo=mysql&logoColor=white)](https://mysql.com)
+[![Bootstrap](https://img.shields.io/badge/Bootstrap-5-7952B3?logo=bootstrap&logoColor=white)](https://getbootstrap.com)
 
-## 🌟 Features
+VaxiCare connects **parents, hospitals and administrators** around one job: getting a child vaccinated without guesswork. Parents find hospitals, check **live vaccine stock**, book an appointment that **reserves one dose immediately**, and track it from *Pending → Approved → Completed*. Hospitals manage their vaccine inventory and approve requests; administrators oversee the whole system. A built-in **VaxiCare Assistant** answers availability, hospital, booking and tracking questions from the live database — no external service or paid key required.
 
-### 👨‍👩‍👧‍👦 For Parents
-- **User Registration & Authentication** - Secure signup and login system
-- **Child Profile Management** - Add and manage multiple children profiles
-- **Hospital Search** - Find nearby hospitals with advanced search and filtering
-- **Vaccine Search** - Search for specific vaccines and their availability
-- **Appointment Booking** - Schedule vaccination appointments online
-- **Vaccination Reports** - View complete vaccination history for children
-- **Feedback System** - Rate and provide feedback on services
-- **Profile Management** - Update personal information and preferences
+![VaxiCare home](docs/screenshots/01-home.png)
 
-### 🏥 For Hospitals
-- **Hospital Registration** - Register and manage hospital profiles
-- **Vaccine Inventory Management** - Add, update, and track vaccine stock
-- **Appointment Management** - View and manage incoming appointments
-- **Patient Records** - Access and update patient vaccination records
-- **Dashboard Analytics** - View statistics and performance metrics
-- **Status Updates** - Update appointment and vaccine status
+🎬 **Demo video (85 seconds, slow feature-by-feature walkthrough of the running app):** [docs/vaxicare-demo.mp4](docs/vaxicare-demo.mp4)
 
-### 👨‍💼 For Administrators
-- **System Overview** - Comprehensive dashboard with key metrics
-- **Hospital Management** - Approve and manage hospital registrations
-- **Vaccine Management** - Oversee vaccine inventory across all hospitals
-- **User Management** - Manage parent and hospital accounts
-- **Reports & Analytics** - Generate detailed reports and insights
-- **Feedback Management** - Review and respond to user feedback
+## What it does
 
-## 🛠️ Technology Stack
+### For parents (`website-2/`)
+- Create an account and register one or more children (date of birth, gender, blood group, medical notes).
+- Search active hospitals by name or area, with real in-stock dose counts per hospital.
+- Search vaccines and see exact stock per hospital — out-of-stock vaccines cannot be booked.
+- Book an appointment: choosing a hospital lists **only vaccines that hospital has in stock**; confirming atomically reserves one dose (stock decrements in the same transaction, so the last dose can never be double-booked).
+- **My Appointments** tracking page with status filters (pending / approved / completed / rejected) and hospital contact details.
+- **Vaccination Reports**: completed vaccinations as a searchable permanent record per child.
+- Notifications for upcoming appointments, profile management, feedback and contact forms.
 
-- **Backend**: PHP 7.4+
-- **Database**: MySQL 8.0+
-- **Frontend**: HTML5, CSS3, JavaScript, Bootstrap 5
-- **Icons**: Font Awesome 6.4.2
-- **Charts**: Chart.js
-- **Server**: Apache (XAMPP)
+### VaxiCare Assistant
+A chat widget on every parent page (`website-2/ai-assistant.php`) that answers from the live tables, for example:
+- “Is the Polio vaccine available?” → vaccine, hospital, address and doses in stock.
+- “Which hospitals are active?” → live hospital list.
+- “How do I book an appointment?” → step-by-step guidance with links.
+- “What is my appointment status?” → the signed-in parent's own appointments only.
+- It refuses medical-advice questions and points parents to their doctor/hospital.
 
-## 📋 Prerequisites
+### For hospitals & administrators (`adminpanel/`)
+- Dashboard with live counts: registered children, available vaccine types, pending appointments, completed vaccinations, appointments-by-status and lowest-stock warnings.
+- Vaccine inventory: add vaccines, view availability, update quantities/status.
+- Parent requests: approve, reject or complete appointments (a hospital can only change its own appointments; the administrator sees all).
+- Hospital management, child profiles, completed-vaccine reports and parent feedback.
 
-Before running this project, make sure you have the following installed:
+## Screenshots
 
-- **XAMPP** (Apache, MySQL, PHP) or similar local server environment
-- **PHP 7.4** or higher
-- **MySQL 8.0** or higher
-- **Web Browser** (Chrome, Firefox, Safari, Edge)
+| Live vaccine search | VaxiCare Assistant |
+|---|---|
+| ![Vaccine search](docs/screenshots/02-vaccine-search.png) | ![Assistant](docs/screenshots/03-assistant.png) |
 
-## 🚀 Installation & Setup
+| Booking (in-stock vaccines only) | My Appointments tracking |
+|---|---|
+| ![Booking](docs/screenshots/06-booking.png) | ![Tracking](docs/screenshots/05-my-appointments.png) |
 
-### 1. Clone the Repository
+| Vaccination reports | Admin dashboard |
+|---|---|
+| ![Reports](docs/screenshots/08-reports.png) | ![Admin dashboard](docs/screenshots/10-admin-dashboard.png) |
+
+More: [parent login](docs/screenshots/04-parent-login.png) · [booking confirmed](docs/screenshots/07-booking-confirmed.png) · [parent profile](docs/screenshots/09-profile.png) · [parent requests](docs/screenshots/11-parent-requests.png)
+
+## How to run
+
+### Option A — Windows + XAMPP (double-click)
+
+1. Install **XAMPP 8.2** (PHP 8.2 + MariaDB) from <https://www.apachefriends.org> — default folder `C:\xampp`. Nothing else is needed; there are no Composer/npm dependencies.
+2. Download or clone this repository anywhere (it does **not** need to be inside `htdocs`):
+   ```bat
+   git clone https://github.com/Jawad-Ul-Bahar/Vaccination-Management-System.git
+   cd Vaccination-Management-System
+   ```
+3. Double-click **`run.bat`**. It starts MySQL if needed, creates the `vaccination_system` database with demo data on first run (existing data is kept on later runs), opens <http://localhost:8080/website-2/> and serves the app. Keep the window open while using it; press `Ctrl+C` to stop.
+4. Log in with a demo account below.
+
+### Option B — Manual (any OS)
+
+Prerequisites: **PHP 8.2+** with the `mysqli` extension and **MySQL 8 / MariaDB 10.4+**.
+
 ```bash
-git clone https://github.com/yourusername/Online-Pharma.git
-cd Online-Pharma
+git clone https://github.com/Jawad-Ul-Bahar/Vaccination-Management-System.git
+cd Vaccination-Management-System
+
+# 1. Start MySQL, then create the database + demo data:
+php setup.php
+#    (equivalent: mysql -u root -p < vaccination_system.sql)
+
+# 2. Serve the project:
+php -S localhost:8080 -t .
 ```
 
-### 2. Database Setup
-1. Start XAMPP and ensure Apache and MySQL services are running
-2. Open phpMyAdmin (http://localhost/phpmyadmin)
-3. Create a new database named `vaccination_system`
-4. Import the `vaccination_system.sql` file into your database
+Then open:
 
-### 3. Configuration
-1. Update the database connection settings in `website-2/connection.php`:
-```php
-$servername = "localhost";
-$username = "root";
-$password = ""; // Your MySQL password
-$database = "vaccination_system";
+- Parent website: <http://localhost:8080/website-2/>
+- Hospital / Admin panel: <http://localhost:8080/adminpanel/login.php>
+
+### Configuration
+
+Defaults match XAMPP (`localhost`, user `root`, empty password, database `vaccination_system`). Override with environment variables when needed — no code edits:
+
+```bash
+DB_HOST=127.0.0.1 DB_PORT=3306 DB_USER=root DB_PASS=your-password DB_NAME=vaccination_system php -S localhost:8080 -t .
 ```
 
-### 4. Deploy the Application
-1. Copy the project folder to your XAMPP `htdocs` directory
-2. Access the application via: `http://localhost/Online-Pharma/website-2/`
+`php setup.php --reset` drops and recreates the demo database (use it to restore fresh demo data; it deletes current data).
 
-## 📁 Project Structure
+### Demo accounts
+
+All demo data is fictional. Every account uses the password **`Demo1234!`** (stored only as a bcrypt hash):
+
+| Role | Email | Where |
+|---|---|---|
+| Parent | `parent@demo.local` | `/website-2/login.php` |
+| Hospital | `hospital@demo.local` | `/adminpanel/login.php` |
+| Administrator | `admin@demo.local` | `/adminpanel/login.php` |
+
+The seed includes 4 hospitals, 10 vaccines (including out-of-stock examples), registered children, and completed/approved/pending appointments dated relative to import day, so tracking and reports work immediately.
+
+### Troubleshooting
+
+- **“could not connect to its database”** — MySQL is not running. Start it in the XAMPP Control Panel, then reload (or re-run `run.bat`).
+- **Port 8080 busy** — stop the other server, or serve on another port: `php -S localhost:8090 -t .` and open that port instead.
+- **Want the original demo state back** — run `php setup.php --reset`.
+
+## Tech stack
+
+- **Backend:** PHP 8.2+ (procedural, `mysqli` prepared statements), session-based role access (parent / hospital / admin)
+- **Database:** MySQL / MariaDB — 10 tables with foreign keys (`parents`, `children`, `hospitals`, `vaccines`, `appointments`, `vaccination_records`, `hospital_vaccines`, `users`, `feedback`, `contact`)
+- **Frontend:** Bootstrap 5 parent website, Bootstrap 4 admin panel, vanilla JavaScript (assistant widget, live homepage search)
+- **Assistant:** database-grounded answer engine in PHP — live stock, hospital and appointment lookups, no external API
+
+## Project structure
 
 ```
-Online-Pharma/
-├── adminpanel/                 # Admin dashboard and management
-│   ├── assets/                # CSS, JS, and image assets
-│   ├── *.php                  # Admin panel PHP files
-│   └── connection.php         # Database connection
-├── website-2/                 # Main user interface
-│   ├── css/                   # Stylesheets
-│   ├── js/                    # JavaScript files
-│   ├── img/                   # Images and media
-│   ├── lib/                   # Third-party libraries
-│   ├── *.php                  # Main application files
-│   └── connection.php         # Database connection
-├── vaccination_system.sql     # Database schema and sample data
-├── Documentation.docx         # Project documentation
-└── README.md                  # This file
+Vaccination-Management-System/
+├── run.bat                  # Windows/XAMPP one-click launcher
+├── setup.php                # CLI database setup (--reset for fresh demo data)
+├── vaccination_system.sql   # Schema + fictional demo seed
+├── index.php                # Redirects to the parent website
+├── website-2/               # Parent website
+│   ├── index.php            # Home + live stats + live search
+│   ├── search-hospital.php  # Hospital search with stock counts
+│   ├── search-vaccines.php  # Vaccine search with live stock
+│   ├── appointment.php      # Booking (atomic dose reservation)
+│   ├── appointments.php     # My Appointments status tracking
+│   ├── vaccine_report.php   # Completed vaccination reports
+│   ├── add_child.php        # Child registration
+│   ├── ai-assistant.php     # Assistant answer endpoint (JSON)
+│   └── assistant-widget.php # Assistant chat widget
+├── adminpanel/              # Hospital / administrator panel
+└── docs/                    # Screenshots + demo video
 ```
 
-## 🎯 Key Features in Detail
+## Security notes
 
-### 🔍 Advanced Search System
-- **Hospital Search**: Find hospitals by name, location, or services
-- **Vaccine Search**: Search vaccines by name, type, or availability
-- **Real-time Filtering**: Dynamic filtering with AJAX for instant results
+- Passwords are hashed with `password_hash()`; legacy plain-text values from older databases verify once and are immediately upgraded to a hash on login.
+- Booking, authentication, search, profile and status-update flows use prepared statements; appointment status changes are whitelist-validated and hospital-scoped.
+- A parent can only book for their own children and only see their own appointments/reports; the assistant's tracking answers are limited to the signed-in parent.
+- The shipped seed contains only fictional demo data — replace demo accounts before any real deployment, and serve over HTTPS.
 
-### 📅 Appointment Management
-- **Smart Scheduling**: Book appointments with preferred hospitals
-- **Status Tracking**: Real-time appointment status updates
-- **Reminder System**: Automated notifications for upcoming appointments
+## Author
 
-### 📊 Analytics Dashboard
-- **Real-time Statistics**: Live data on registrations, appointments, and vaccinations
-- **Visual Charts**: Interactive charts showing trends and patterns
-- **Performance Metrics**: Key performance indicators for administrators
-
-### 🔐 Security Features
-- **Session Management**: Secure user sessions and authentication
-- **SQL Injection Protection**: Prepared statements for database queries
-- **Input Validation**: Client and server-side validation
-- **Role-based Access**: Different access levels for parents, hospitals, and admins
-
-## 🎨 User Interface
-
-The system features a modern, responsive design with:
-- **Bootstrap 5** for responsive layout
-- **Font Awesome** icons for better visual appeal
-- **Custom CSS** for enhanced styling
-- **Mobile-friendly** design for all devices
-- **Intuitive Navigation** for easy user experience
-
-## 📱 Screenshots
-
-### Homepage
-- Hero section with vaccination information
-- Search functionality for hospitals and vaccines
-- Service overview and testimonials
-
-### Dashboard
-- Comprehensive statistics and metrics
-- Quick access to important features
-- Visual charts and analytics
-
-### Appointment Booking
-- User-friendly appointment form
-- Hospital and vaccine selection
-- Date and time scheduling
-
-## 🔧 Configuration Options
-
-### Database Configuration
-Update the connection parameters in both `connection.php` files:
-```php
-$servername = "your_server";
-$username = "your_username";
-$password = "your_password";
-$database = "vaccination_system";
-```
-
-### Email Configuration
-Configure email settings for notifications (if implemented):
-```php
-// Add email configuration in relevant files
-$smtp_host = "your_smtp_host";
-$smtp_port = 587;
-$smtp_username = "your_email";
-$smtp_password = "your_password";
-```
-
-## 🚀 Usage
-
-### For Parents
-1. **Register** an account on the homepage
-2. **Add children** to your profile
-3. **Search** for hospitals and vaccines
-4. **Book appointments** for vaccinations
-5. **Track** vaccination history and reports
-
-### For Hospitals
-1. **Register** as a hospital
-2. **Add vaccine inventory** to your profile
-3. **Manage appointments** from the dashboard
-4. **Update** vaccine availability and status
-
-### For Administrators
-1. **Login** to the admin panel
-2. **Manage** hospitals and users
-3. **Oversee** system operations
-4. **Generate** reports and analytics
-
-## 🤝 Contributing
-
-We welcome contributions to improve this project! Here's how you can help:
-
-1. **Fork** the repository
-2. **Create** a feature branch (`git checkout -b feature/AmazingFeature`)
-3. **Commit** your changes (`git commit -m 'Add some AmazingFeature'`)
-4. **Push** to the branch (`git push origin feature/AmazingFeature`)
-5. **Open** a Pull Request
-
-### Development Guidelines
-- Follow PSR-12 coding standards for PHP
-- Use meaningful variable and function names
-- Add comments for complex logic
-- Test your changes thoroughly
-- Update documentation as needed
-
-## 🐛 Bug Reports
-
-If you find a bug, please create an issue with:
-- **Description** of the bug
-- **Steps** to reproduce
-- **Expected** vs **Actual** behavior
-- **Screenshots** (if applicable)
-- **Environment** details (PHP version, browser, etc.)
-
-## 📝 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 👥 Authors
-
-- **Your Name** - *Initial work* - [Jawad-Ul-Bahar](https://github.com/Jawad-Ul-Bahar)
-
-## 🙏 Acknowledgments
-
-- Bootstrap team for the amazing framework
-- Font Awesome for the beautiful icons
-- PHP and MySQL communities for excellent documentation
-- All contributors who helped improve this project
-
-## 📞 Support
-
-For support and questions:
-- 📧 Email: jawadulbahar@gmail.com
-- 💬 Create an issue on GitHub
-- 📖 Check the documentation
-
-## 🔮 Future Enhancements
-
-- [ ] Mobile app development
-- [ ] SMS notifications
-- [ ] Email reminders
-- [ ] Advanced reporting
-- [ ] Multi-language support
-- [ ] API development
-- [ ] Integration with health systems
-- [ ] Automated vaccine scheduling
-
----
-
-<div align="center">
-
-**⭐ Star this repository if you found it helpful!**
-
-Made with ❤️ for better healthcare management
-
-</div>
+**Jawad Ul Bahar** — [GitHub](https://github.com/Jawad-Ul-Bahar)

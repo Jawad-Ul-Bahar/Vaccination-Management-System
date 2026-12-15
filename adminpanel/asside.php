@@ -1,5 +1,5 @@
 <?php 
-session_start();
+if (session_status() === PHP_SESSION_NONE) { session_start(); }
 if (isset($_SESSION['username']) && $_SESSION['userrole'] == 'admin') {  
     // echo "<script>location.assign('login.php')</script>";
 ?>  
@@ -9,7 +9,7 @@ if (isset($_SESSION['username']) && $_SESSION['userrole'] == 'admin') {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0">
     <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicon.ico">
-    <title>Preclinic - Medical & Hospital - Bootstrap 4 Admin Template</title>
+    <title>VaxiCare — Vaccination Management System</title>
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css">
     <link rel="stylesheet" type="text/css" href="assets/css/font-awesome.min.css">
@@ -17,6 +17,7 @@ if (isset($_SESSION['username']) && $_SESSION['userrole'] == 'admin') {
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="assets/css/vaxicare-admin.css">
 </head>
 <body>
 
@@ -24,7 +25,7 @@ if (isset($_SESSION['username']) && $_SESSION['userrole'] == 'admin') {
 <div class="header">
     <div class="header-left">
         <a href="index.php" class="logo">
-            <img src="assets/img/logo.png" width="35" height="35" alt=""> <span>Preclinic</span>
+            <img src="assets/img/logo.png" width="35" height="35" alt=""> <span>VaxiCare</span>
         </a>
     </div>
     <a id="toggle_btn" href="javascript:void(0);"><i class="fa fa-bars"></i></a>
@@ -36,7 +37,7 @@ if (isset($_SESSION['username']) && $_SESSION['userrole'] == 'admin') {
                     <img class="rounded-circle" src="assets/img/user.jpg" width="24" alt="Admin">
                     <span class="status online"></span>
                 </span>
-                <span><?php echo $_SESSION['username']; ?></span>
+                <span><?php echo htmlspecialchars($_SESSION['username'] ?? ''); ?></span>
             </a>
             <div class="dropdown-menu">
 
@@ -84,7 +85,7 @@ if (isset($_SESSION['username']) && $_SESSION['userrole'] == 'admin') {
 <div class="header">
     <div class="header-left">
         <a href="index.php" class="logo">
-            <img src="assets/img/logo.png" width="35" height="35" alt=""> <span>Preclinic</span>
+            <img src="assets/img/logo.png" width="35" height="35" alt=""> <span>VaxiCare</span>
         </a>
     </div>
     <a id="toggle_btn" href="javascript:void(0);"><i class="fa fa-bars"></i></a>
@@ -148,7 +149,7 @@ if (isset($_SESSION['username']) && $_SESSION['userrole'] == 'admin') {
                     <img class="rounded-circle" src="assets/img/user.jpg" width="24" alt="Hospital User">
                     <span class="status online"></span>
                 </span>
-                <span><?php echo $_SESSION['username']; ?></span>
+                <span><?php echo htmlspecialchars($_SESSION['username'] ?? ''); ?></span>
             </a>
             <div class="dropdown-menu">
       

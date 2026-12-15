@@ -27,7 +27,7 @@ include("header.php")
                         style="width: 100px; height: 70px; transform: rotate(-15deg);">
                         <i class="fa fa-2x fa-phone text-white" style="transform: rotate(15deg);"></i>
                     </div>
-                    <h6 class="mb-0">+012 345 6789</h6>
+                    <h6 class="mb-0">Use the contact form</h6>
                 </div>
             </div>
             <div class="col-lg-4">
@@ -37,7 +37,7 @@ include("header.php")
                         style="width: 100px; height: 70px; transform: rotate(-15deg);">
                         <i class="fa fa-2x fa-envelope-open text-white" style="transform: rotate(15deg);"></i>
                     </div>
-                    <h6 class="mb-0">info@example.com</h6>
+                    <h6 class="mb-0">care@vaxicare.local</h6>
                 </div>
             </div>
         </div>
@@ -81,7 +81,10 @@ include("header.php")
                     $cemail = $_POST['ctemail'];
                     $csub = $_POST['ctsubject'];
                     $cmess = $_POST['ctmessage'];
-                    $q = mysqli_query($conn, "INSERT INTO `contact`(`name`, `email`, `subject`, `message`) VALUES ('$cname','$cemail','$csub','$cmess')");
+                    $stmt = $conn->prepare("INSERT INTO `contact`(`name`, `email`, `subject`, `message`) VALUES (?, ?, ?, ?)");
+                    $stmt->bind_param('ssss', $cname, $cemail, $csub, $cmess);
+                    $q = $stmt->execute();
+                    $stmt->close();
                     if ($q) {
                         echo ("<script> alert('Your message has been sended sucessfully')</script>");
                     } else {

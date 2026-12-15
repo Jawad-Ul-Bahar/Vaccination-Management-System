@@ -8,17 +8,18 @@ include("connection.php");
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0">
     <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicon.ico">
-    <title>Preclinic - Medical & Hospital - Bootstrap 4 Admin Template</title>
+    <title>VaxiCare — Vaccination Management System</title>
     <link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css">
     <link rel="stylesheet" type="text/css" href="assets/css/font-awesome.min.css">
     <link rel="stylesheet" type="text/css" href="assets/css/style.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/vaxicare-admin.css">
      <!--[if lt IE 9]>
 		<script src="assets/js/html5shiv.min.js"></script>
 		<script src="assets/js/respond.min.js"></script>
 	<![endif]-->
     <style>
     body{
-        background-color: #009efb !important;
+        background: linear-gradient(140deg,#0b2a4a,#0b7d6c) !important;
     }
 </style>    
 </head>
@@ -33,7 +34,7 @@ include("connection.php");
                     <form action="" class="form-signin" method="post">
 
 						<div class="account-logo">
-                            <a href="index-2.html"><img src="assets/img/logo-dark.png" alt=""></a>
+                            <a href="../website-2/index.php" style="text-decoration:none"><span class="vax-admin-brand">VaxiCare<small>Vaccination Management System</small></span></a>
                         </div>
                         <div class="form-group">
                             <label>Username or Email</label>
@@ -44,7 +45,7 @@ include("connection.php");
                             <input type="password" name="pass" class="form-control">
                         </div>
                         <div class="form-group text-center">
-                            <a href="forgot-password.html">Forgot your password?</a>
+                            <span class="text-muted">Hospital / Admin panel</span>
                         </div>
                         <div class="form-group text-center">
                             <button type="submit" name="submit" class="btn-primary account-btn">Login</button>
@@ -52,6 +53,7 @@ include("connection.php");
                         <div class="text-center register-link">
                            <p>Register as Admin <a href="register.php">Register Now</a></p> 
                             <p>Register as Hospital <a href="hospital_register.php">Register Now</a></p>
+                           <p class="text-muted"><small>Demo admin: admin@demo.local / Demo1234!<br>Demo hospital: hospital@demo.local / Demo1234!</small></p>
                         </div>
                     </form>
                 </div>
@@ -68,43 +70,42 @@ include("connection.php");
 
 <?php
 if (isset($_POST['submit'])) {
-    $email = $_POST['email'];
-    $pass = $_POST['pass'];
-
- 
-    $qadmin = mysqli_query($conn, "SELECT * FROM `users` WHERE email='$email' AND password='$pass' AND role='admin'");
-    
-    if (mysqli_num_rows($qadmin) > 0) {
-        $admin = mysqli_fetch_assoc($qadmin);
-        $_SESSION['username'] = $admin['username'];
-        $_SESSION['userrole'] = "admin";
-        $_SESSION['user_id'] = $admin['id'];
-        
-        echo "<script>
-                alert('Login successfully as Admin');
-                location.assign('index.php');
-              </script>";
-    } else {
-        
-        $qhos = mysqli_query($conn, "SELECT * FROM `hospitals` WHERE email='$email' AND password='$pass' AND role='hospital'");
-        
-        if (mysqli_num_rows($qhos) > 0) {
-            $hospital = mysqli_fetch_assoc($qhos);
-            $_SESSION['username'] = $hospital['hospital_name'];
-            $_SESSION['userrole'] = "hospital";
-            $_SESSION['user_id'] = $hospital['id'];
-            echo "<script>
-                    alert('Login successfully as Hospital');
-                    location.assign('index.php');
-                  </script>";
-        } else {
-            echo "<script>
-                    alert('Login failed. Incorrect email or password.');
-                  </script>";
+    $email = trim((string)($_POST['email'] ?? ''));
+    $pass = (string)($_POST['pass'] ?? '');
+    $vaxCheck = static function ($row, $pass) {
+        return $row && (password_verify($pass, $row['password']) || hash_equals((string)$row['password'], $pass));
+    };
+    $vaxUpgrade = static function ($conn, $table, $id, $stored, $pass) {
+        if (!password_get_info($stored)['algo']) {
+            $hash = password_hash($pass, PASSWORD_DEFAULT);
+            $up = $conn->prepare("UPDATE `$table` SET password = ? WHERE id = ?");
+            $up->bind_param('si', $hash, $id); $up->execute(); $up->close();
         }
+    };
+    $stmt = $conn->prepare("SELECT id, username, email, password FROM users WHERE email = ? AND role = 'admin' LIMIT 1");
+    $stmt->bind_param('s', $email); $stmt->execute();
+    $admin = $stmt->get_result()->fetch_assoc(); $stmt->close();
+    if ($vaxCheck($admin, $pass)) {
+        $vaxUpgrade($conn, 'users', $admin['id'], $admin['password'], $pass);
+        session_regenerate_id(true);
+        $_SESSION['username'] = $admin['username'];
+        $_SESSION['userrole'] = 'admin';
+        $_SESSION['user_id'] = (int)$admin['id'];
+        header('Location: index.php'); exit;
     }
+    $stmt = $conn->prepare("SELECT id, hospital_name, email, password FROM hospitals WHERE email = ? AND status = 'active' LIMIT 1");
+    $stmt->bind_param('s', $email); $stmt->execute();
+    $hospital = $stmt->get_result()->fetch_assoc(); $stmt->close();
+    if ($vaxCheck($hospital, $pass)) {
+        $vaxUpgrade($conn, 'hospitals', $hospital['id'], $hospital['password'], $pass);
+        session_regenerate_id(true);
+        $_SESSION['username'] = $hospital['hospital_name'];
+        $_SESSION['userrole'] = 'hospital';
+        $_SESSION['user_id'] = (int)$hospital['id'];
+        header('Location: index.php'); exit;
+    }
+    echo "<script>alert('Login failed. Incorrect email or password.');</script>";
 }
-
 
 if (isset($_SESSION['username'])) {
     if ($_SESSION['userrole'] == 'admin') {

@@ -3,7 +3,7 @@
     <div class="container">
         <div class="row">
             <div class="col-md-12 text-center">
-                <p>&copy; <?php echo date('Y'); ?> Preclinic Admin Panel. All Rights Reserved.</p>
+                <p>&copy; <?php echo date('Y'); ?> VaxiCare. All Rights Reserved.</p>
             </div>
         </div>
     </div>

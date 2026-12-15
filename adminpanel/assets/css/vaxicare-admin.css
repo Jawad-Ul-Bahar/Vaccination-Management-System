@@ -1,0 +1,15 @@
+/* VaxiCare admin / hospital panel polish */
+:root{--vax-navy:#0b2a4a;--vax-teal:#0e9f8a;--vax-teal-dark:#0b7d6c}
+body{background:#f4faf8!important}
+.header{background:linear-gradient(90deg,var(--vax-navy),#0b4a5a)!important}
+.header .logo span{color:#fff!important;font-weight:800;letter-spacing:.02em}
+.sidebar{background:var(--vax-navy)!important}
+.sidebar-menu>ul>li>a{color:#cfe6e1!important;border-radius:10px;margin:2px 10px}
+.sidebar-menu>ul>li>a:hover,.sidebar-menu>ul>li.active>a{background:rgba(14,159,138,.25)!important;color:#fff!important}
+.btn-primary{background:linear-gradient(135deg,var(--vax-teal),var(--vax-teal-dark))!important;border-color:transparent!important;border-radius:999px!important;font-weight:700}
+.card,.dash-widget{border:1px solid #e2eeea!important;border-radius:16px!important;box-shadow:0 10px 26px rgba(11,42,74,.08)!important}
+.table{background:#fff;border-radius:14px;overflow:hidden}
+.account-wrapper{background:linear-gradient(140deg,var(--vax-navy),var(--vax-teal-dark))!important}
+.account-box{border-radius:20px!important;box-shadow:0 24px 60px rgba(0,0,0,.28)!important}
+.vax-admin-brand{font-size:1.7rem;font-weight:800;color:var(--vax-navy);text-align:center}
+.vax-admin-brand small{display:block;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--vax-teal-dark);margin-top:.25rem}
