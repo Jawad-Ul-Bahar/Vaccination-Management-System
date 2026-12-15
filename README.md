@@ -8,9 +8,9 @@
 
 VaxiCare connects **parents, hospitals and administrators** around one job: getting a child vaccinated without guesswork. Parents find hospitals, check **live vaccine stock**, book an appointment that **reserves one dose immediately**, and track it from *Pending → Approved → Completed*. Hospitals manage their vaccine inventory and approve requests; administrators oversee the whole system. A built-in **VaxiCare Assistant** answers availability, hospital, booking and tracking questions from the live database — no external service or paid key required.
 
-![VaxiCare home](docs/screenshots/01-home.png)
+![VaxiCare home](screenshots/01-home.png)
 
-🎬 **Demo video (85 seconds, slow feature-by-feature walkthrough of the running app):** [docs/vaxicare-demo.mp4](docs/vaxicare-demo.mp4)
+🎬 **Demo video (85 seconds, slow feature-by-feature walkthrough of the running app):** [vaxicare-demo.mp4](vaxicare-demo.mp4)
 
 ## What it does
 
@@ -41,17 +41,17 @@ A chat widget on every parent page (`website-2/ai-assistant.php`) that answers f
 
 | Live vaccine search | VaxiCare Assistant |
 |---|---|
-| ![Vaccine search](docs/screenshots/02-vaccine-search.png) | ![Assistant](docs/screenshots/03-assistant.png) |
+| ![Vaccine search](screenshots/02-vaccine-search.png) | ![Assistant](screenshots/03-assistant.png) |
 
 | Booking (in-stock vaccines only) | My Appointments tracking |
 |---|---|
-| ![Booking](docs/screenshots/06-booking.png) | ![Tracking](docs/screenshots/05-my-appointments.png) |
+| ![Booking](screenshots/06-booking.png) | ![Tracking](screenshots/05-my-appointments.png) |
 
 | Vaccination reports | Admin dashboard |
 |---|---|
-| ![Reports](docs/screenshots/08-reports.png) | ![Admin dashboard](docs/screenshots/10-admin-dashboard.png) |
+| ![Reports](screenshots/08-reports.png) | ![Admin dashboard](screenshots/10-admin-dashboard.png) |
 
-More: [parent login](docs/screenshots/04-parent-login.png) · [booking confirmed](docs/screenshots/07-booking-confirmed.png) · [parent profile](docs/screenshots/09-profile.png) · [parent requests](docs/screenshots/11-parent-requests.png)
+More: [parent login](screenshots/04-parent-login.png) · [booking confirmed](screenshots/07-booking-confirmed.png) · [parent profile](screenshots/09-profile.png) · [parent requests](screenshots/11-parent-requests.png)
 
 ## How to run
 
